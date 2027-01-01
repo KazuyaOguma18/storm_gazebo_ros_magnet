@@ -2,23 +2,29 @@
 <sdf version="1.6">
   <world name="default">
 
-    <physics type="ode">
-        <ode>
-            <solver>
-                <type>quick</type>
-                <iters>50</iters>
-            </solver>
-        </ode>
-    </physics>
+    <plugin name="gz::sim::systems::Physics" filename="gz-sim-physics-system"/>
+    <plugin name="gz::sim::systems::UserCommands" filename="gz-sim-user-commands-system"/>
+    <plugin name="gz::sim::systems::SceneBroadcaster" filename="gz-sim-scene-broadcaster-system"/>
 
     <!-- Ground Plane -->
-    <include>
-      <uri>model://ground_plane</uri>
-    </include>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+            </plane>
+          </geometry>
+        </collision>
+      </link>
+    </model>
 
-    <include>
-      <uri>model://sun</uri>
-    </include>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
 
     <model name="plane">
       <pose>0 0 0.9 0 0 0</pose>
@@ -102,7 +108,7 @@
           </material>
         </visual>
       </link>
-      <plugin name="dipole_magnet" filename="libstorm_gazebo_dipole_magnet.so">
+      <plugin name="storm_gazebo_magnet::DipoleMagnet" filename="storm_gazebo_dipole_magnet">
           <bodyName>magnet</bodyName>
           <dipole_moment>0 0 970</dipole_moment>
           <xyzOffset>0 0 0</xyzOffset>
@@ -142,7 +148,7 @@
         </visual>
       </link>
 
-      <plugin name="dipole_magnet" filename="libstorm_gazebo_dipole_magnet.so">
+      <plugin name="storm_gazebo_magnet::DipoleMagnet" filename="storm_gazebo_dipole_magnet">
         <bodyName>magnet</bodyName>
         <dipole_moment>0 0 1.26</dipole_moment>
         <shouldPublish>true</shouldPublish>

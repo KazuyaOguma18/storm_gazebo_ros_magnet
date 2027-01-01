@@ -1,21 +1,25 @@
 <?xml version="1.0"?>
-<package>
+<package format="3">
   <name>storm_gazebo_magnet</name>
   <version>0.1.0</version>
   <description>Gazebo magnet simulation</description>
   <maintainer email="addisu.z.taddese@vanderbilt.edu">Addisu Z. Taddese</maintainer>
   <license>Apache License</license>
-  <author >Addisu Z. Taddese</author>
+  <author>Addisu Z. Taddese</author>
 
-  <buildtool_depend>catkin</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <build_depend>gazebo</build_depend>
-  <build_depend>gazebo_msgs</build_depend>
-  <build_depend>roscpp</build_depend>
-  <run_depend>message_runtime</run_depend> 
-  <run_depend>roscpp</run_depend>
-  <run_depend>gazebo</run_depend>
-  <run_depend>gazebo_msgs</run_depend>
+  <depend>geometry_msgs</depend>
+  <depend>gz_plugin_vendor</depend>
+  <depend>gz_sim_vendor</depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>ros2launch</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
 
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
 </package>
-
