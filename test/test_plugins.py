@@ -76,7 +76,13 @@ def test_magnets_in_different_models(tmp_path):
     assert velocities['upper::magnet'].z() == pytest.approx(0, abs=1e-9)
 
 
-def test_magnet_pair(tmp_path):
+@pytest.mark.parametrize('offsets, distance', [
+    ('', 0.5),
+    # the offsets are subtracted from the positions of the links
+    ('<parentxyzOffset>0 0 -0.1</parentxyzOffset>', 0.4),
+    ('<childxyzOffset>0 0 -0.1</childxyzOffset>', 0.6),
+])
+def test_magnet_pair(tmp_path, offsets, distance):
     velocities = simulate(tmp_path, f'''
       <model name="model">
         {link('parent')}
@@ -87,8 +93,9 @@ def test_magnet_pair(tmp_path):
           <childBodyName>child</childBodyName>
           <parent_dipole_moment>0 0 {MOMENT}</parent_dipole_moment>
           <child_dipole_moment>0 0 {MOMENT}</child_dipole_moment>
+          {offsets}
         </plugin>
       </model>''')
-    speed = attraction(0.5) / MASS * STEPS * DT
+    speed = attraction(distance) / MASS * STEPS * DT
     assert velocities['model::parent'].z() == pytest.approx(speed, rel=1e-2)
     assert velocities['model::child'].z() == pytest.approx(-speed, rel=1e-2)

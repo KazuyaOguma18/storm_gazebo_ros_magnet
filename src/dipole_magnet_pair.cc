@@ -44,14 +44,10 @@ class DipoleMagnetPair : public gz::sim::System,
     };
     this->mag.first.moment = get_vector("parent_dipole_moment");
     this->mag.second.moment = get_vector("child_dipole_moment");
-    if (sdf->HasElement("parentxyzOffset"))
-      this->mag.first.offset.Pos() = get_vector("xyzOffset");
-    if (sdf->HasElement("childxyzOffset"))
-      this->mag.first.offset.Pos() = get_vector("xyzOffset");
-    if (sdf->HasElement("parentrpyOffset"))
-      this->mag.first.offset.Rot() = gz::math::Quaterniond(get_vector("rpyOffset"));
-    if (sdf->HasElement("childrpyOffset"))
-      this->mag.second.offset.Rot() = gz::math::Quaterniond(get_vector("rpyOffset"));
+    this->mag.first.offset.Pos() = get_vector("parentxyzOffset");
+    this->mag.second.offset.Pos() = get_vector("childxyzOffset");
+    this->mag.first.offset.Rot() = gz::math::Quaterniond(get_vector("parentrpyOffset"));
+    this->mag.second.offset.Rot() = gz::math::Quaterniond(get_vector("childrpyOffset"));
 
     this->publisher.Load(*sdf, this->mag.first.link_name);
     this->loaded = true;
