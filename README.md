@@ -1,10 +1,10 @@
-This is a Gazebo model plugin that uses the magnetic dipole-dipole model to compute the force and torque between multiple magnets. The plugin is enabled per model and looks for other models in the gazebo world that have the same plugin. It only simulates magnetic interactions between magnets (not other materials).
+This is a Gazebo Sim (Harmonic) model plugin that uses the magnetic dipole-dipole model to compute the force and torque between multiple magnets. The plugin is enabled per model and looks for other models in the gazebo world that have the same plugin. It only simulates magnetic interactions between magnets (not other materials).
 
 The plugin requires the `bodyName` tag specifying which link is the actual magnet and `dipole_moment` which is a vector specifying the dipole moment of said magnet.
 
 Example:
 
-      <plugin name="dipole_magnet" filename="libgazebo_dipole_magnet.so">
+      <plugin name="storm_gazebo_magnet::DipoleMagnet" filename="storm_gazebo_dipole_magnet">
         <bodyName>magnet</bodyName>
         <dipole_moment>0 0 1.26</dipole_moment>
       </plugin>
@@ -18,12 +18,13 @@ Where `B_max` is the remanence of the magnet, `h` is the height and `mu_0=4*pi*1
 
 ## Building the plugin
 
-The plugin is a ros package so the build process is the same as any other package.
+The plugin is a ROS 2 package so the build process is the same as any other package.
 
 ```bash
-$ cd ~/catkin_ws/src
-$ git clone https://github.com/vustormlab/storm_gazebo_ros_magnet.git
-$ catkin_make -C ~/catkin_ws
+$ cd ~/ros2_ws/src
+$ git clone -b jazzy https://github.com/KazuyaOguma18/storm_gazebo_ros_magnet.git
+$ cd ~/ros2_ws
+$ colcon build
 ```
 
 ## Running Example
@@ -31,7 +32,7 @@ $ catkin_make -C ~/catkin_ws
 To run the example in the worlds/ directory run
 
 ```
-$ rosrun gazebo_ros gazebo dipole_magnet.world
+$ ros2 launch storm_gazebo_magnet dipole_magnet.launch
 ```
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=Lw2KfwgySWI" target="_blank"><img src="http://img.youtube.com/vi/Lw2KfwgySWI/0.jpg" 
